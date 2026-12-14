@@ -1,0 +1,34 @@
+project_id = "eucqlbeeawkmyfkmjpok"
+
+[functions.chat-clt]
+verify_jwt = false
+
+[functions.analyze-trct]
+verify_jwt = false
+
+[functions.scan-document]
+verify_jwt = false
+
+[functions.calcular-rescisao]
+verify_jwt = false
+
+[functions.generate-legal-report]
+verify_jwt = false
+
+[functions.create-checkout]
+verify_jwt = false
+
+[functions.check-subscription]
+verify_jwt = false
+
+[functions.customer-portal]
+verify_jwt = false
+
+[functions.ai-jurimetrics]
+verify_jwt = false
+
+[functions.stripe-connect-onboard]
+verify_jwt = false
+
+[functions.stripe-marketplace-payment]
+verify_jwt = false

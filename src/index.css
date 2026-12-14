@@ -1,0 +1,560 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brazilian-inspired professional color palette */
+    --background: 45 20% 98%;
+    --foreground: 160 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 160 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 30% 15%;
+
+    /* Primary: Deep Brazilian Green */
+    --primary: 153 60% 28%;
+    --primary-foreground: 45 20% 98%;
+
+    /* Secondary: Golden accent */
+    --secondary: 45 85% 55%;
+    --secondary-foreground: 160 30% 15%;
+
+    --muted: 45 15% 92%;
+    --muted-foreground: 160 15% 45%;
+
+    --accent: 153 40% 92%;
+    --accent-foreground: 153 60% 25%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 45 15% 88%;
+    --input: 45 15% 88%;
+    --ring: 153 60% 28%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --success: 153 60% 35%;
+    --success-foreground: 0 0% 100%;
+    --warning: 45 95% 50%;
+    --warning-foreground: 160 30% 15%;
+    --info: 200 80% 50%;
+    --info-foreground: 0 0% 100%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(153 60% 28%) 0%, hsl(153 50% 35%) 100%);
+    --gradient-golden: linear-gradient(135deg, hsl(45 85% 55%) 0%, hsl(35 90% 50%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(153 60% 28%) 0%, hsl(153 50% 22%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(45 20% 98%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(160 30% 15% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(160 30% 15% / 0.08), 0 2px 4px -2px hsl(160 30% 15% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(160 30% 15% / 0.08), 0 4px 6px -4px hsl(160 30% 15% / 0.05);
+    --shadow-xl: 0 20px 25px -5px hsl(160 30% 15% / 0.1), 0 8px 10px -6px hsl(160 30% 15% / 0.05);
+    --shadow-card: 0 4px 20px -2px hsl(160 30% 15% / 0.08);
+    --shadow-elevated: 0 12px 40px -8px hsl(160 30% 15% / 0.15);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 160 25% 8%;
+    --foreground: 45 20% 95%;
+
+    --card: 160 20% 12%;
+    --card-foreground: 45 20% 95%;
+
+    --popover: 160 20% 12%;
+    --popover-foreground: 45 20% 95%;
+
+    /* Primary mantém foreground claro para contraste no header */
+    --primary: 153 55% 40%;
+    --primary-foreground: 45 20% 98%;
+
+    --secondary: 45 80% 50%;
+    --secondary-foreground: 160 30% 8%;
+
+    --muted: 160 15% 18%;
+    --muted-foreground: 45 10% 65%;
+
+    --accent: 153 30% 18%;
+    --accent-foreground: 153 55% 60%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 160 15% 22%;
+    --input: 160 15% 22%;
+    --ring: 153 55% 45%;
+
+    --success: 153 55% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 45 90% 55%;
+    --warning-foreground: 160 30% 8%;
+
+    /* Gradientes atualizados para dark mode */
+    --gradient-primary: linear-gradient(135deg, hsl(153 55% 35%) 0%, hsl(153 45% 45%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(153 55% 30%) 0%, hsl(153 50% 22%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(160 20% 12%) 0%, hsl(160 25% 10%) 100%);
+
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.2);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.3), 0 2px 4px -2px hsl(0 0% 0% / 0.2);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.3), 0 4px 6px -4px hsl(0 0% 0% / 0.2);
+    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.35), 0 8px 10px -6px hsl(0 0% 0% / 0.2);
+    --shadow-card: 0 4px 20px -2px hsl(0 0% 0% / 0.3);
+    --shadow-elevated: 0 12px 40px -8px hsl(0 0% 0% / 0.4);
+
+    --sidebar-background: 160 20% 10%;
+    --sidebar-foreground: 45 20% 95%;
+    --sidebar-primary: 153 55% 45%;
+    --sidebar-primary-foreground: 45 20% 98%;
+    --sidebar-accent: 160 15% 15%;
+    --sidebar-accent-foreground: 45 20% 95%;
+    --sidebar-border: 160 15% 18%;
+    --sidebar-ring: 153 55% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer components {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-golden {
+    background: var(--gradient-golden);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .glass-effect {
+    backdrop-filter: blur(12px);
+    background: hsl(var(--background) / 0.8);
+  }
+
+  .dark .glass-effect {
+    background: hsl(var(--card) / 0.85);
+  }
+
+  .text-gradient {
+    background: var(--gradient-golden);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  .animate-pulse-subtle {
+    animation: pulseSubtle 2s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes pulseSubtle {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+
+  @keyframes wiggle {
+    0%, 100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(-10deg);
+    }
+    75% {
+      transform: rotate(10deg);
+    }
+  }
+
+  @keyframes pulseSlow {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.7;
+      transform: scale(1.1);
+    }
+  }
+
+  .animate-wiggle {
+    animation: wiggle 0.5s ease-in-out 3;
+  }
+
+  .animate-pulse-slow {
+    animation: pulseSlow 2s ease-in-out infinite;
+  }
+
+  /* Owl Avatar Animations */
+  @keyframes owl-wave {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  @keyframes wave-hand {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-20deg); }
+    50% { transform: rotate(15deg); }
+    75% { transform: rotate(-10deg); }
+  }
+
+  .animate-owl-wave {
+    animation: owl-wave 1s ease-in-out infinite;
+  }
+
+  .animate-wave-hand {
+    animation: wave-hand 0.8s ease-in-out infinite;
+  }
+
+  /* ========== MASCOT ANIMATIONS ========== */
+  
+  /* 1. Idle - Subtle floating/breathing */
+  @keyframes mascot-idle {
+    0%, 100% { 
+      transform: translateY(0) scale(1); 
+    }
+    50% { 
+      transform: translateY(-4px) scale(1.02); 
+    }
+  }
+
+  .animate-mascot-idle {
+    animation: mascot-idle 3s ease-in-out infinite;
+  }
+
+  /* 2. Blink - Eyes closing */
+  @keyframes mascot-blink {
+    0%, 40%, 100% { 
+      transform: scaleY(1); 
+    }
+    45%, 55% { 
+      transform: scaleY(0.1); 
+    }
+    60% {
+      transform: scaleY(1);
+    }
+    65%, 70% {
+      transform: scaleY(0.1);
+    }
+  }
+
+  .animate-mascot-blink {
+    animation: mascot-blink 2s ease-in-out;
+  }
+
+  @keyframes eyes-blink {
+    0%, 35%, 65%, 100% { 
+      opacity: 0;
+    }
+    40%, 60% { 
+      opacity: 1;
+    }
+  }
+
+  .animate-eyes-blink {
+    animation: eyes-blink 2s ease-in-out;
+  }
+
+  /* 3. Head Tilt - Owl curiosity */
+  @keyframes mascot-head-tilt {
+    0%, 100% { 
+      transform: rotate(0deg) translateY(0); 
+    }
+    25% { 
+      transform: rotate(-12deg) translateY(-2px); 
+    }
+    50% {
+      transform: rotate(0deg) translateY(0);
+    }
+    75% { 
+      transform: rotate(12deg) translateY(-2px); 
+    }
+  }
+
+  .animate-mascot-head-tilt {
+    animation: mascot-head-tilt 2.5s ease-in-out;
+  }
+
+  /* 4. Wing Flap - Excitement */
+  @keyframes mascot-wing-flap {
+    0%, 100% { 
+      transform: scaleX(1) translateY(0); 
+    }
+    10%, 30%, 50%, 70%, 90% { 
+      transform: scaleX(1.08) translateY(-3px); 
+    }
+    20%, 40%, 60%, 80% { 
+      transform: scaleX(0.95) translateY(0); 
+    }
+  }
+
+  .animate-mascot-wing-flap {
+    animation: mascot-wing-flap 1.5s ease-in-out;
+  }
+
+  /* 5. Bounce - Happy/Attention */
+  @keyframes mascot-bounce {
+    0%, 100% { 
+      transform: translateY(0) scale(1); 
+    }
+    20% { 
+      transform: translateY(-15px) scale(1.05); 
+    }
+    40% { 
+      transform: translateY(0) scale(0.95); 
+    }
+    60% { 
+      transform: translateY(-8px) scale(1.02); 
+    }
+    80% { 
+      transform: translateY(0) scale(0.98); 
+    }
+  }
+
+  .animate-mascot-bounce {
+    animation: mascot-bounce 1.2s cubic-bezier(0.36, 0, 0.66, -0.56);
+  }
+
+  /* 6. Look Around - Scanning */
+  @keyframes mascot-look-around {
+    0%, 100% { 
+      transform: translateX(0) rotate(0); 
+    }
+    20% { 
+      transform: translateX(-5px) rotate(-5deg); 
+    }
+    40% { 
+      transform: translateX(-5px) rotate(-5deg); 
+    }
+    60% { 
+      transform: translateX(5px) rotate(5deg); 
+    }
+    80% { 
+      transform: translateX(5px) rotate(5deg); 
+    }
+  }
+
+  .animate-mascot-look-around {
+    animation: mascot-look-around 3s ease-in-out;
+  }
+
+  /* 7. Wave - Greeting */
+  @keyframes mascot-wave {
+    0%, 100% { 
+      transform: translateY(0) rotate(0); 
+    }
+    15% { 
+      transform: translateY(-5px) rotate(-8deg); 
+    }
+    30% { 
+      transform: translateY(-5px) rotate(8deg); 
+    }
+    45% { 
+      transform: translateY(-5px) rotate(-8deg); 
+    }
+    60% { 
+      transform: translateY(-5px) rotate(8deg); 
+    }
+    75% { 
+      transform: translateY(-3px) rotate(-4deg); 
+    }
+    90% { 
+      transform: translateY(-2px) rotate(2deg); 
+    }
+  }
+
+  .animate-mascot-wave {
+    animation: mascot-wave 2s ease-in-out;
+  }
+
+  /* 8. Hover Glow Effect */
+  @keyframes mascot-glow {
+    0%, 100% { 
+      filter: drop-shadow(0 0 8px hsl(var(--primary) / 0.3)); 
+    }
+    50% { 
+      filter: drop-shadow(0 0 20px hsl(var(--primary) / 0.6)); 
+    }
+  }
+
+  .animate-mascot-glow {
+    animation: mascot-glow 2s ease-in-out infinite;
+  }
+}
+
+/* Driver.js Tour Styling */
+.driver-popover {
+  background-color: hsl(var(--card)) !important;
+  color: hsl(var(--card-foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-xl) !important;
+}
+
+.driver-popover .driver-popover-title {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 700 !important;
+  color: hsl(var(--foreground)) !important;
+  font-size: 1.125rem !important;
+}
+
+.driver-popover .driver-popover-description {
+  color: hsl(var(--muted-foreground)) !important;
+  font-size: 0.875rem !important;
+  line-height: 1.5 !important;
+}
+
+.driver-popover .driver-popover-progress-text {
+  color: hsl(var(--muted-foreground)) !important;
+  font-size: 0.75rem !important;
+}
+
+.driver-popover .driver-popover-prev-btn,
+.driver-popover .driver-popover-next-btn {
+  background-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+  border: none !important;
+  border-radius: calc(var(--radius) - 4px) !important;
+  padding: 0.5rem 1rem !important;
+  font-weight: 500 !important;
+  transition: opacity 0.2s !important;
+}
+
+.driver-popover .driver-popover-prev-btn:hover,
+.driver-popover .driver-popover-next-btn:hover {
+  opacity: 0.9 !important;
+}
+
+.driver-popover .driver-popover-prev-btn {
+  background-color: hsl(var(--muted)) !important;
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+.driver-popover .driver-popover-close-btn {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+.driver-popover .driver-popover-arrow-side-left,
+.driver-popover .driver-popover-arrow-side-right,
+.driver-popover .driver-popover-arrow-side-top,
+.driver-popover .driver-popover-arrow-side-bottom {
+  border-color: hsl(var(--card)) !important;
+}
+
+/* Calendar dropdown styles */
+.rdp-caption_dropdowns {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rdp-caption_dropdowns .rdp-dropdown_month,
+.rdp-caption_dropdowns .rdp-dropdown_year {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.rdp-caption_dropdowns .rdp-dropdown_month > span,
+.rdp-caption_dropdowns .rdp-dropdown_year > span {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+  padding: 0.25rem 0.5rem;
+  border-radius: calc(var(--radius) - 4px);
+  background: hsl(var(--muted));
+  cursor: pointer;
+}
+
+.rdp-caption_dropdowns .rdp-dropdown {
+  cursor: pointer;
+}
